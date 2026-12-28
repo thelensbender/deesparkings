@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { createClient } from "@supabase/supabase-js";
 
 const fields = [
   "name",
@@ -58,6 +59,18 @@ export async function POST(request: Request) {
 
   if (!valid) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  const supabase = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_SECRET_KEY!,
+  );
+  const row = Object.fromEntries(fields.map((key) => [key, body[key] || null]));
+  const { error: saveError } = await supabase.from("quotes").insert(row);
+
+  if (saveError) {
+    console.error("Saving quote failed", saveError);
+    return Response.json({ error: "Save failed" }, { status: 500 });
   }
 
   const transporter = nodemailer.createTransport({
@@ -221,24 +234,18 @@ export async function POST(request: Request) {
     </html>
   `;
 
-  try {
-    await transporter.sendMail({
-      from: process.env.GMAIL_USER,
-      to: process.env.QUOTE_TO,
-      replyTo: body.email,
-      subject: "New Quote Request",
+try {
+  await transporter.sendMail({
+    from: process.env.GMAIL_USER,
+    to: process.env.QUOTE_TO,
+    replyTo: body.email,
+    subject: "New Quote Request",
+    text: fields.map((key) => `${key}: ${body[key] || "-"}`).join("\n"),
+    html,
+  });
+} catch (error) {
+  console.error("Quote email failed", error); // already saved
+}
 
-      // Plain-text fallback
-      text: fields.map((key) => `${key}: ${body[key] || "-"}`).join("\n"),
-
-      // HTML email
-      html,
-    });
-
-    return Response.json({ ok: true });
-  } catch (error) {
-    console.error("Quote email failed", error);
-
-    return Response.json({ error: "Email failed" }, { status: 500 });
-  }
+return Response.json({ ok: true });
 }
