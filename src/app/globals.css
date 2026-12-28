@@ -12,6 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --color-navy: #14213D;
+  --color-gold: #FFC857;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
