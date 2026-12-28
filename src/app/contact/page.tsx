@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const details = [
-  { label: "Phone", value: "[PHONE]" },
-  { label: "Email", value: "[EMAIL]" },
-  { label: "Service area", value: "[SERVICE AREA]" },
+  { label: "Phone", value: "+1 (202) 555-0147" },
+  { label: "Email", value: "sam@sample.com" },
+  { label: "Service area", value: "Broken Arrow, Owasso, Jenks, Bixby, Sapulpa, Sand Springs" },
 ];
 
 export default function ContactPage() {
