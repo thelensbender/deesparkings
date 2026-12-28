@@ -29,3 +29,9 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.bubble { animation: rise 9s linear infinite; }
+
+@keyframes rise {
+  to { transform: translateY(-420px); opacity: 0; }
+}
