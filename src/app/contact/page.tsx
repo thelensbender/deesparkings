@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 const details = [
-  { label: "Phone", value: "+1 (202) 555-0147" },
-  { label: "Email", value: "sam@sample.com" },
-  { label: "Service area", value: "Broken Arrow, Owasso, Jenks, Bixby, Sapulpa, Sand Springs" },
+  { label: "Phone", value: "(555) 010-0123" },
+  { label: "Email", value: "hello@example.com" },
+  { label: "Service area", value: "Tulsa, Oklahoma, USA" },
 ];
+
+export const metadata = { title: "Contact Us" };
 
 export default function ContactPage() {
   return (

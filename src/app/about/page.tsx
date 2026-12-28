@@ -4,6 +4,8 @@ const values = [
   { title: "Clear", text: "You get your price before any work starts." },
 ];
 
+export const metadata = { title: "About Us" };
+
 export default function AboutPage() {
   return (
     <main className="bg-[#EEF1F8] text-navy">
